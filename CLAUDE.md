@@ -28,10 +28,15 @@ source ./activate.sh && pre-commit run --all-files  # Run all linting and format
 ```bash
 make help                   # Show all available make targets
 make version               # Show current version
-make ver-bug/ver-feature/ver-release  # Bump version
+make ver-bug/ver-feature/ver-release  # Tag the current pushed commit as a release
 make reqs                  # Upgrade requirements and pre-commit
-python setup.py sdist bdist_wheel  # Build distribution packages
+uv build                   # Build distribution packages
 ```
+The Git tag `vX.Y.Z` is the version; no committed file holds it. `make ver-*` tags the current
+pushed commit and pushes only the tag (`python scripts/release.py bug --dry-run` previews it).
+The publish workflow looks up the `Test.yml` run of that exact commit on the default branch, waits for it
+if needed, and publishes only if it passed. After a failed or cancelled run, rerun it, then the
+failed publish job. Any other commit builds as `<last release>+g<hash>`, which PyPI refuses.
 
 ### Documentation
 ```bash

@@ -1,24 +1,21 @@
 #!make
 .HELP: docs
 
-VERSION := $(shell cat src/garmin_daily/version.py | cut -d= -f2 | sed 's/\"//g; s/ //')
-export VERSION
-
 .HELP: version ## Show the current version
 version:
-	echo ${VERSION}
+	@python -c "from garmin_daily.version import VERSION; print(VERSION)"
 
-.HELP: ver-bug ## Bump the version for a bug
+.HELP: ver-bug ## Tag the current pushed commit as the next bug version
 ver-bug:
-	bash ./scripts/verup.sh bug
+	python scripts/release.py bug
 
-.HELP: ver-feature ## Bump the version for a feature
+.HELP: ver-feature ## Tag the current pushed commit as the next feature version
 ver-feature:
-	bash ./scripts/verup.sh feature
+	python scripts/release.py feature
 
-.HELP: ver-release ## Bump the version for a release
+.HELP: ver-release ## Tag the current pushed commit as the next release version
 ver-release:
-	bash ./scripts/verup.sh release
+	python scripts/release.py release
 
 .HELP: reqs  ## Upgrade requirements including pre-commit
 reqs:

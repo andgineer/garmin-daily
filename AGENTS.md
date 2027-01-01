@@ -12,7 +12,7 @@
 - Lint/format/type-check: `pre-commit install && pre-commit run -a`.
 - Tests: `pytest` or `pytest --cov=garmin_daily --cov-report=term-missing`.
 - Docs (serve): `make docs` or API docs: `make docs-src`.
-- Version bump: `make ver-bug | ver-feature | ver-release`.
+- Release: `make ver-bug | ver-feature | ver-release` tags the current pushed commit; the Git tag `vX.Y.Z` is the version.
 - Package build/upload: `scripts/build.sh` then `scripts/upload.sh`.
 - Run CLI locally: `garmin-daily --version` or `python -m garmin_daily.main --help`.
 
