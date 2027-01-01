@@ -10,8 +10,8 @@
 | src/garmin\_daily/main.py                 |       81 |       10 |     88% |141-143, 187-195, 212 |
 | src/garmin\_daily/mappers.py              |       30 |        0 |    100% |           |
 | src/garmin\_daily/snake\_to\_camel.py     |       10 |        0 |    100% |           |
-| src/garmin\_daily/version.py              |        1 |        0 |    100% |           |
-| **TOTAL**                                 |  **447** |   **25** | **94%** |           |
+| src/garmin\_daily/version.py              |       38 |        0 |    100% |           |
+| **TOTAL**                                 |  **484** |   **25** | **95%** |           |
 
 
 ## Setup coverage badge
